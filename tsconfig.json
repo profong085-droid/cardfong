@@ -20,7 +20,9 @@
     ],
     "paths": {
       "@/*": ["./*"]
-    }
+    },
+    // Add type definitions for libraries
+    "types": ["node", "webxr"]
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "components/band/App.js"],
   "exclude": ["node_modules"]

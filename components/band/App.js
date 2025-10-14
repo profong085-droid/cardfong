@@ -13,7 +13,7 @@ import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 extend({ MeshLineGeometry, MeshLineMaterial });
 
 
-const GLTF_PATH = '/assets/kartu.glb';
+const GLTF_PATH = '/assets/untitled3.glb';
 const TEXTURE_PATH = '/assets/bandd.png';
 
 useGLTF.preload(GLTF_PATH);
@@ -89,6 +89,14 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   curve.curveType = 'chordal';
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
 
+  // Safely access materials with fallbacks
+  const baseMaterial = materials && materials.base ? materials.base : 
+                      (materials && Object.keys(materials).length > 0) ? materials[Object.keys(materials)[0]] : 
+                      new THREE.MeshPhysicalMaterial();
+                      
+  const baseMap = baseMaterial && baseMaterial.map ? baseMaterial.map : null;
+  const metalMaterial = materials && materials.metal ? materials.metal : new THREE.MeshStandardMaterial();
+
   return (
     <>
        <group position={[0, 4, 0]}>
@@ -112,10 +120,28 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
             onPointerUp={(e) => (e.target.releasePointerCapture(e.pointerId), drag(false))}
             onPointerDown={(e) => (e.target.setPointerCapture(e.pointerId), drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation()))))}>
             <mesh geometry={nodes.card.geometry}>
-              <meshPhysicalMaterial map={materials.base.map} map-anisotropy={16} clearcoat={1} clearcoatRoughness={0.15} roughness={0.3} metalness={0.5} />
+              {/* Check if baseMaterial has a map property before accessing it */}
+              {baseMap ? (
+                <meshPhysicalMaterial 
+                  map={baseMap} 
+                  map-anisotropy={16} 
+                  clearcoat={1} 
+                  clearcoatRoughness={0.15} 
+                  roughness={0.3} 
+                  metalness={0.5} 
+                />
+              ) : (
+                <meshPhysicalMaterial 
+                  color="#ffffff"
+                  clearcoat={1} 
+                  clearcoatRoughness={0.15} 
+                  roughness={0.3} 
+                  metalness={0.5} 
+                />
+              )}
             </mesh>
-            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
-            <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
+            <mesh geometry={nodes.clip.geometry} material={metalMaterial} material-roughness={0.3} />
+            <mesh geometry={nodes.clamp.geometry} material={metalMaterial} />
           </group>
         </RigidBody>
       </group>

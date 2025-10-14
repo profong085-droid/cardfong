@@ -23,9 +23,13 @@
     "three": "^0.157.0"
   },
   "devDependencies": {
-    "@types/node": "latest",
+    "@types/debounce": "^1.2.4",
+    "@types/draco3d": "^1.4.10",
+    "@types/node": "^24.7.2",
+    "@types/offscreencanvas": "^2019.7.3",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@types/webxr": "^0.5.24",
     "autoprefixer": "latest",
     "eslint": "latest",
     "eslint-config-next": "latest",
